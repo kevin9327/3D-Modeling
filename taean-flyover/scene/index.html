@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>태안 진산 펜션마을 조감도</title>
+<style>
+  @font-face { font-family: Pretendard; font-weight: 400; src: url(/node_modules/pretendard/dist/web/static/woff2/Pretendard-Regular.woff2) format("woff2"); }
+  @font-face { font-family: Pretendard; font-weight: 600; src: url(/node_modules/pretendard/dist/web/static/woff2/Pretendard-SemiBold.woff2) format("woff2"); }
+  @font-face { font-family: Pretendard; font-weight: 800; src: url(/node_modules/pretendard/dist/web/static/woff2/Pretendard-ExtraBold.woff2) format("woff2"); }
+  @font-face { font-family: Pretendard; font-weight: 300; src: url(/node_modules/pretendard/dist/web/static/woff2/Pretendard-Light.woff2) format("woff2"); }
+  :root { --u: 1px; }
+  body.portrait { --u: 1.45px; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: Pretendard, sans-serif; color: #fff; }
+  canvas { display: block; position: absolute; inset: 0; }
+  #labels { position: absolute; inset: 0; pointer-events: none; }
+  .pin { position: absolute; left: 0; top: 0; will-change: transform; }
+  .pin .pill { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; white-space: nowrap;
+    padding: calc(9 * var(--u)) calc(18 * var(--u)) calc(9 * var(--u)) calc(12 * var(--u));
+    border-radius: 999px; font-size: calc(19 * var(--u)); font-weight: 600; letter-spacing: -0.2px;
+    background: rgba(18, 22, 30, 0.55); border: 1px solid rgba(255,255,255,0.35);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 24px rgba(0,0,0,0.35); display: flex; align-items: center; gap: calc(9 * var(--u)); }
+  .pin .dot { width: calc(10 * var(--u)); height: calc(10 * var(--u)); border-radius: 50%; background: #ffd27a; box-shadow: 0 0 0 calc(4 * var(--u)) rgba(255,210,122,0.25), 0 0 12px #ffcf70; }
+  .pin.hero .pill { background: linear-gradient(135deg, rgba(255,128,72,0.92), rgba(255,86,92,0.92)); border-color: rgba(255,255,255,0.6); font-size: calc(23 * var(--u)); font-weight: 800; }
+  .pin.hero .dot { background: #fff; box-shadow: 0 0 0 calc(4 * var(--u)) rgba(255,255,255,0.3), 0 0 14px #fff; }
+  .pin .stem { position: absolute; left: -1px; top: 0; width: 2px; background: linear-gradient(rgba(255,255,255,0.95), rgba(255,255,255,0.15)); }
+
+  #intro { position: absolute; left: 0; right: 0; top: 24%; text-align: center; text-shadow: 0 4px 30px rgba(0,0,0,0.45); }
+  #intro .kick { font-size: calc(17 * var(--u)); font-weight: 600; letter-spacing: 0.5em; opacity: 0.9; }
+  #intro .big { font-size: calc(92 * var(--u)); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-top: calc(10 * var(--u)); }
+  #intro .sub { font-size: calc(24 * var(--u)); font-weight: 300; margin-top: calc(12 * var(--u)); letter-spacing: 0.06em; }
+
+  #outro { position: absolute; left: calc(60 * var(--u)); bottom: calc(70 * var(--u)); text-shadow: 0 3px 22px rgba(0,0,0,0.55); }
+  body.portrait #outro { left: 0; right: 0; bottom: auto; top: 12%; text-align: center; }
+  #outro .kick { font-size: calc(15 * var(--u)); font-weight: 600; letter-spacing: 0.4em; opacity: 0.85; }
+  #outro .big { font-size: calc(54 * var(--u)); font-weight: 800; letter-spacing: -0.02em; margin: calc(8 * var(--u)) 0; }
+  #outro .names { font-size: calc(20 * var(--u)); font-weight: 600; opacity: 0.95; }
+  #outro .addr { font-size: calc(17 * var(--u)); font-weight: 400; opacity: 0.85; margin-top: calc(6 * var(--u)); }
+  #outro .line { width: calc(56 * var(--u)); height: 3px; background: #ffb46b; margin: calc(14 * var(--u)) 0; border-radius: 2px; }
+  body.portrait #outro .line { margin: calc(14 * var(--u)) auto; }
+
+  #credit { position: absolute; right: 18px; bottom: 12px; color: rgba(255,255,255,.6); font-size: 12px; text-align: right; }
+  body.portrait #credit { font-size: 15px; right: 0; left: 0; text-align: center; bottom: 22px; }
+  body.clean #labels, body.clean #intro, body.clean #outro, body.clean #credit { display: none; }
+</style>
+</head>
+<body>
+<div id="labels"></div>
+<div id="intro">
+  <div class="kick">TAEAN · WEST SEA · KOREA</div>
+  <div class="big">태안 진산</div>
+  <div class="sub">서해 노을이 머무는 바닷가 펜션마을</div>
+</div>
+<div id="outro">
+  <div class="kick">JINSAN SEASIDE</div>
+  <div class="big">노을 앞, 바다 위의 마을</div>
+  <div class="line"></div>
+  <div class="names">하늬바람펜션 · 바다향기펜션 · 노을빛진산펜션</div>
+  <div class="addr">충남 태안군 남면 몽산리 469-17 (진산2길 195)</div>
+</div>
+<div id="credit">Imagery © Esri, Maxar, Earthstar Geographics · 3D 건물은 위성사진 기반 재현</div>
+<script type="importmap">
+{ "imports": { "three": "/node_modules/three/build/three.module.js" } }
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
