@@ -4,7 +4,7 @@
 set -euo pipefail
 S=$1; E=$2
 cd "$(dirname "$0")/.."
-BR=$(git rev-parse --abbrev-ref HEAD)
+BR=claude/dreamy-goodall-d95qpi
 pip install -q bpy==5.3.1 numpy pillow opencv-python-headless
 pip install -q torch --index-url https://download.pytorch.org/whl/cpu
 pip install -q transformers
@@ -17,10 +17,14 @@ mkdir -p chunks
 OUT=chunks/c$(printf %04d "$S")_$(printf %04d "$E").mp4
 ffmpeg -v error -y -framerate 24 -start_number "$S" -i build/frames/f%04d.png -frames:v $((E - S + 1)) \
   -c:v libx264 -preset medium -crf 8 -pix_fmt yuv444p "$OUT"
-git add "$OUT"
-git -c user.name="render-worker" -c user.email="noreply@anthropic.com" commit -q -m "Render chunk frames $S-$E"
-for i in 1 2 3 4 5 6 7 8; do
-  if git push -q origin "HEAD:$BR"; then echo "PUSHED $OUT"; exit 0; fi
-  sleep $((RANDOM % 10 + 3)); git pull -q --rebase origin "$BR"
+cp "$OUT" /tmp/chunk.mp4
+for i in $(seq 1 10); do   # commit on top of the current remote tip each try (works from a detached/shallow checkout)
+  git fetch -q origin "$BR"
+  git checkout -q --detach -f FETCH_HEAD
+  mkdir -p chunks; cp /tmp/chunk.mp4 "$OUT"
+  git add "$OUT"
+  git -c user.name="render-worker" -c user.email="noreply@anthropic.com" commit -q -m "Render chunk frames $S-$E"
+  if git push -q origin "HEAD:refs/heads/$BR"; then echo "PUSHED $OUT"; exit 0; fi
+  sleep $((RANDOM % 8 + 2))
 done
 echo "PUSH FAILED"; exit 1
