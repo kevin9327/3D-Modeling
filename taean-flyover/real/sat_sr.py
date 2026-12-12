@@ -22,6 +22,6 @@ for y in pos:
         r = r.clamp(0, 1).permute(1, 2, 0).numpy()[:T * 4, :T * 4]
         out[y*4:(y+T)*4, x*4:(x+T)*4] += r * w; ws[y*4:(y+T)*4, x*4:(x+T)*4] += w
 sr = Image.fromarray((out / ws * 255).clip(0, 255).astype(np.uint8))
-sr = prep.grade(sr)
-sr.save("build/sat_island_sr.jpg", quality=93)
+sr.save("build/sat_island_sr_raw.png")
+prep.grade(sr).save("build/sat_island_sr.jpg", quality=93)
 print("region", X0, Y0, S, sr.size)
