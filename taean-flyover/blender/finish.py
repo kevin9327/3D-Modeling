@@ -49,7 +49,7 @@ def pin(layer, x, y, name, hero, k):
     d.ellipse([x0 + 26 * u - rr, y0 + ph / 2 - rr, x0 + 26 * u + rr, y0 + ph / 2 + rr], fill=dc)
     d.text((x0 + 46 * u, y0 + ph / 2), name, font=fnt, fill=(255, 255, 255, a) if hero else (30, 30, 30, a), anchor="lm")
 
-ov_dir = os.path.join(os.path.dirname(out) or ".", "_overlay_" + os.path.basename(out))
+ov_dir = os.path.join(ROOT, "build", "_overlay_" + os.path.basename(out))
 os.makedirs(ov_dir, exist_ok=True)
 names = [("하늬바람펜션", True, 0.0), ("바다향기펜션", False, 0.35), ("노을빛진산펜션", False, 0.7)]
 for i in range(1, N + 1):
